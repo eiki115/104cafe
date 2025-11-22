@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>104cafe 秋の特別コラボイベント - お金の教育</title>
+    <!-- 親しみやすい丸ゴシック体をGoogle Fontsから読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* カラーパレット */
+            --bg-color: #f2efe6; /* 和紙のような生成り色 */
+            --text-color: #3e3a39; /* 墨色 */
+            --primary-color: #2f4f4f; /* 深い緑 */
+            --accent-color: #d35400; /* 秋の柿色 */
+            --highlight-color: #f39c12; /* ゴールド */
+            --card-bg: #ffffff;
+            
+            --font-main: 'Zen Maru Gothic', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            /* 紙の質感 */
+            background-image: 
+                linear-gradient(var(--bg-color), var(--bg-color)),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* ヘッダー */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px; /* 高さ固定 */
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none; /* クリック透過 */
+            background: transparent; /* 背景なし */
+        }
+
+        .header-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 2px;
+            background: rgba(242, 239, 230, 0.8); /* 文字が見やすいように薄く背景 */
+        }
+
+        .page-indicator {
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* スライドコンテナ */
+        #slide-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 個別スライド */
+        .slide {
+            position: absolute;
+            width: 85%;
+            max-width: 1000px;
+            height: 100%; /* 高さを画面いっぱいに */
+            max-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* 上寄せにしてpaddingで調整 */
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+            padding-top: 100px; /* ヘッダー被り防止の余白 */
+            padding-bottom: 40px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+            pointer-events: all;
+        }
+
+        /* タイポグラフィ */
+        h1 {
+            font-size: 3.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            border-bottom: 3px dotted var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            max-width: 850px;
+        }
+
+        .accent-text {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        .highlight-text {
+            background: linear-gradient(transparent 60%, #f1c40f 60%);
+            font-weight: 700;
+            padding: 0 4px;
+        }
+
+        /* レイアウト用ボックス */
+        .content-box {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            width: 100%;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+        
+        .center-text { text-align: center; }
+
+        /* リスト */
+        ul.simple-list {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        ul.simple-list li {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            padding-left: 1.2em;
+            position: relative;
+        }
+
+        ul.simple-list li::before {
+            content: '●';
+            color: var(--accent-color);
+            font-size: 0.8em;
+            position: absolute;
+            left: 0;
+            top: 0.1em;
+        }
+
+        /* お店カードグリッド */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .shop-card {
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .shop-icon { font-size: 2rem; }
+
+        /* 吹き出し */
+        .bubble-area {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .bubble {
+            background: #fff;
+            border: 2px solid var(--text-color);
+            padding: 1.5rem;
+            border-radius: 50%;
+            position: absolute;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 200px;
+            height: 120px;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        /* フローチャート */
+        .flow-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .flow-item {
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            padding: 1.5rem;
+            width: 22%;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        /* 計算ボックス */
+        .calc-paper {
+            background: #fff;
+            background-image: linear-gradient(#eee 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+            padding: 2rem;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            width: 100%;
+        }
+
+        /* コントローラー */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .ctrl-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        .ctrl-btn:hover {
+            background: var(--accent-color);
+        }
+
+        /* Slide 1 専用スタイル（文字被り防止） */
+        /* 
+           ヘッダーの高さ(約70px)を考慮し、
+           さらにマージンをとって中央配置に見えるよう調整
+        */
+        #slide1 .slide-content-wrapper {
+            margin-top: 5vh; /* 少し下げる */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px double var(--primary-color);
+            padding: 3rem 4rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        .event-info-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logo">104cafe × お金の教育</div>
+        <div class="page-indicator">
+            <span id="current">1</span> / <span id="total">-</span>
+        </div>
+    </header>
+
+    <main id="slide-container">
+
+        <!-- Slide 1: タイトル -->
+        <section class="slide active" id="slide1">
+            <div class="slide-content-wrapper">
+                <div class="title-box">
+                    <p style="color: var(--accent-color); font-weight:bold; margin-bottom:0.5rem; font-size: 1.2rem;">親子で参加！秋の特別コラボイベント</p>
+                    <h1>お店と経済ゲームで<br>まなぼう</h1>
+                    <div style="font-size: 1.6rem; margin-top: 1rem; font-weight: bold; color: var(--text-color);">社会と経済の特別体験レッスン</div>
+                    <div style="margin-top: 1.5rem; font-size: 1.2rem; color: #666;">講師：南 栄輝</div>
+                </div>
+                
+                <div class="event-info-box">
+                    📅 2025年11月24日 (日)　📍 104cafe
+                </div>
+                
+                <div style="margin-top: 3rem; font-size: 4rem;">
+                    ☕️
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: 今日すること -->
+        <section class="slide">
+            <h2>今日すること（メニュー）</h2>
+            <div class="content-box">
+                <ul class="simple-list">
+                    <li>お店の「店長」になってゲームをする</li>
+                    <li>天気やニュースが お店にどうひびくか体験する</li>
+                    <li>どのお店が<span class="highlight-text">どんなふうになるのか？</span>を考える</li>
+                    <li>ニュースを見るときに<br>「自分のお店に関係あるかな？」と想像できるようになる</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 3: ゲームで学ぶよ -->
+        <section class="slide">
+            <h2>むずかしい？ → ゲームで楽しく！</h2>
+            <div class="content-box" style="display: flex; align-items: center; gap: 2rem;">
+                <div style="flex: 1;">
+                    <p>「経済」って聞くと、<br>ちょっとむずかしそう…？</p>
+                    <p>でも大丈夫。<br>今日は<span class="highlight-text">カードゲーム</span>で遊びながら<br>体験します。</p>
+                </div>
+                <div style="flex: 1; text-align: center; border-left: 2px dashed #ccc; padding-left: 2rem;">
+                    <span style="font-size: 6rem;">🃏</span>
+                    <p style="margin-top: 1rem; font-weight: bold;">天気カード・経済カード</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: どんなお店がある？ -->
+        <section class="slide">
+            <h2>どんなお店があるかな？</h2>
+            <div class="shop-grid">
+                <div class="shop-card"><span class="shop-icon">🍛</span>カレー屋</div>
+                <div class="shop-card"><span class="shop-icon">🍙</span>おにぎり屋</div>
+                <div class="shop-card"><span class="shop-icon">🥯</span>ベーグル屋</div>
+                <div class="shop-card"><span class="shop-icon">🐟</span>海鮮丼屋</div>
+                <div class="shop-card"><span class="shop-icon">🍔</span>ハンバーガー屋</div>
+                <div class="shop-card"><span class="shop-icon">🍹</span>ジュース屋</div>
+                <div class="shop-card"><span class="shop-icon">🍚</span>定食屋</div>
+                <div class="shop-card"><span class="shop-icon">🍣</span>お寿司屋</div>
+                <div class="shop-card"><span class="shop-icon">🍜</span>ラーメン屋</div>
+            </div>
+            <p style="margin-top: 2rem;">この中から 1つお店をえらんで<br>あなたが<span class="highlight-text">「店長」</span>になります。</p>
+        </section>
+
+        <!-- Slide 5: お店選びのルール -->
+        <section class="slide">
+            <h2>お店をえらぼう</h2>
+            <div class="content-box center-text">
+                <p><span class="highlight-text">やってみたいお店</span>を 1つえらんでください。</p>
+                <p>誰かと一緒でもOKです。</p>
+                <br>
+                <div style="background: var(--primary-color); color: #fff; padding: 1.5rem; border-radius: 8px; display: inline-block;">
+                    えらんだら、その「お店カード」を<br>受け取ってね！
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: なんでそのお店にしたの？ -->
+        <section class="slide">
+            <h2>えらんだ理由を教えてね</h2>
+            <div class="bubble-area">
+                <h3 style="position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-size: 1.8rem; width: 100%; text-align: center;">どうしてそのお店を<br>えらんだの？</h3>
+                
+                <div class="bubble" style="top: 5%; left: 10%; transform: rotate(-5deg);">好きだから！😍</div>
+                <div class="bubble" style="top: 10%; right: 10%; transform: rotate(5deg);">もうかりそう💰</div>
+                <div class="bubble" style="bottom: 10%; left: 15%; transform: rotate(3deg);">材料が少なくて<br>楽そう🥦</div>
+                <div class="bubble" style="bottom: 5%; right: 15%; transform: rotate(-3deg);">行列ができそう👫</div>
+            </div>
+        </section>
+
+        <!-- Slide 7: 今日つかうカード -->
+        <section class="slide">
+            <h2>今日つかう2つのカード</h2>
+            <div class="content-box" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+                <div style="display: flex; justify-content: center; gap: 3rem; text-align: left;">
+                    <div style="background: #fff; padding: 2rem; border-radius: 8px; width: 35%; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); text-align: center;">
+                        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🌤️</div>
+                        <h3 style="color: var(--accent-color);">天気カード</h3>
+                        <p style="font-size: 1.1rem;">その日の天気。<br>お客さんの数が変わります。</p>
+                    </div>
+                    <div style="background: #fff; padding: 2rem; border-radius: 8px; width: 35%; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); text-align: center;">
+                        <div style="font-size: 3.5rem; margin-bottom: 1rem;">📰</div>
+                        <h3 style="color: #333;">経済カード</h3>
+                        <p style="font-size: 1.1rem;">世の中のニュース。<br>材料費や人気が変わります。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: ゲームの全体ルール -->
+        <section class="slide">
+            <h2>ゲームのルール（全体）</h2>
+            <div class="content-box center-text">
+                <p>1日の営業を、何回か（数ターン）くり返します。</p>
+                <p>毎回、「天気」や「ニュース」が変わります。</p>
+                <p>それによって、売上が増えたり減ったりします。</p>
+                <br>
+                <p class="highlight-text" style="font-size: 1.6rem;">最終的に、どのお店が一番お金を残せるかな？</p>
+            </div>
+        </section>
+
+        <!-- Slide 9: 1ターンの流れ -->
+        <section class="slide">
+            <h2>1ターンの流れ</h2>
+            <div class="flow-wrap">
+                <div class="flow-item">
+                    <div style="font-size: 2.5rem;">🎲</div>
+                    <div style="font-weight: bold; margin-top: 0.5rem;">1. 天気を決める</div>
+                </div>
+                <div class="flow-arrow">▶</div>
+                <div class="flow-item">
+                    <div style="font-size: 2.5rem;">📰</div>
+                    <div style="font-weight: bold; margin-top: 0.5rem;">2. ニュースを引く</div>
+                </div>
+                <div class="flow-arrow">▶</div>
+                <div class="flow-item">
+                    <div style="font-size: 2.5rem;">💸</div>
+                    <div style="font-weight: bold; margin-top: 0.5rem;">3. 費用をはらう</div>
+                </div>
+                <div class="flow-arrow">▶</div>
+                <div class="flow-item">
+                    <div style="font-size: 2.5rem;">💰</div>
+                    <div style="font-weight: bold; margin-top: 0.5rem;">4. 売上をもらう</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: 天気カードの説明 -->
+        <section class="slide">
+            <h2>天気カード（11月）</h2>
+            <div class="content-box">
+                <p style="border-bottom: 1px solid #eee; padding-bottom: 1rem;">サイコロで天気を決めます。</p>
+                <ul class="simple-list" style="margin-top: 1rem;">
+                    <li><span style="font-weight: bold;">晴れ（1,2）</span>：お出かけ日和。お客さんがたくさん来る！</li>
+                    <li><span style="font-weight: bold;">くもり（3,4）</span>：ふつうの日。</li>
+                    <li><span style="font-weight: bold;">雨（5）</span>：寒いし濡れるので、お客さんが減るかも。</li>
+                    <li><span style="font-weight: bold;">台風（6）</span>：みんな外に出ない。お客さんが激減…。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 11: 経済カードの説明 -->
+        <section class="slide">
+            <h2>経済カード（ニュース）</h2>
+            <div class="content-box">
+                <p>毎ターン、1枚カードを引きます。<br>こんなニュースがあるかも…？</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                    <div style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">
+                        <span class="accent-text">🧅 玉ねぎ不作</span><br>
+                        <span style="font-size: 0.9rem;">玉ねぎを使うお店の材料費がアップ！</span>
+                    </div>
+                    <div style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">
+                        <span class="accent-text">🐟 海洋汚染</span><br>
+                        <span style="font-size: 0.9rem;">魚がとれない！お寿司屋さんがピンチ。</span>
+                    </div>
+                    <div style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">
+                        <span class="accent-text">🥤 タピオカブーム</span><br>
+                        <span style="font-size: 0.9rem;">ジュース屋さんに大行列！</span>
+                    </div>
+                    <div style="background: #f9f9f9; padding: 1rem; border-radius: 4px;">
+                        <span class="accent-text">📈 インフレ</span><br>
+                        <span style="font-size: 0.9rem;">モノの値段が全体的に上がるよ。</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: お金の計算のしかた -->
+        <section class="slide">
+            <h2>お金の計算（例：ラーメン屋）</h2>
+            <div style="display: flex; gap: 2rem; width: 100%; text-align: left;">
+                <div style="flex: 1;">
+                    <ul class="simple-list">
+                        <li>価格：800円</li>
+                        <li>材料費：300円</li>
+                        <li>お客さん：10人</li>
+                    </ul>
+                </div>
+                <div style="flex: 1.5;">
+                    <div class="calc-paper">
+                        売上 ＝ 800 × 10 ＝ 8,000<br>
+                        費用 ＝ 300 × 10 ＝ 3,000<br>
+                        -----------------------<br>
+                        <span style="color: var(--primary-color); font-weight: bold;">のこり ＝ 5,000円</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: 1ターン目は一緒に -->
+        <section class="slide">
+            <h2>1ターン目は みんなで一緒に</h2>
+            <div class="content-box center-text">
+                <p>いきなり計算するのは大変ですよね。</p>
+                <p>最初は<span class="highlight-text">先生</span>と一緒に、ゆっくりやってみましょう。</p>
+                <br>
+                <div style="border: 2px solid var(--accent-color); padding: 1rem; display: inline-block; color: var(--accent-color); font-weight: bold;">
+                    計算用紙などを用意してね ✏️
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: ふりかえり① -->
+        <section class="slide">
+            <h2>気づいたこと</h2>
+            <div class="bubble-area">
+                <div class="bubble" style="background: #eafaf1; top: 10%; left: 10%; width: 220px;">思ったより<br>もうかったお店は？</div>
+                <div class="bubble" style="background: #fdedec; top: 10%; right: 10%; width: 220px;">大変だった<br>お店は？</div>
+                <div class="bubble" style="background: #fff9c4; bottom: 15%; left: 15%; width: 220px;">どのニュースが<br>厳しかった？</div>
+                <div class="bubble" style="background: #e8f6f3; bottom: 15%; right: 15%; width: 220px;">ラッキーだった<br>瞬間は？</div>
+            </div>
+        </section>
+
+        <!-- Slide 15: ふりかえり② -->
+        <section class="slide">
+            <h2>お店と経済のつながり</h2>
+            <div class="content-box">
+                <ul class="simple-list">
+                    <li>天気ひとつで、お客さんの動きは変わる。</li>
+                    <li>遠い国のニュースで、材料の値段が変わることもある。</li>
+                    <li>「いいお店」でも、環境が変われば大変になることもある。</li>
+                </ul>
+                <hr style="margin: 2rem 0; border: 0; border-top: 1px dashed #ccc;">
+                <p class="center-text" style="font-weight: bold;">
+                    ニュースを見たとき、<br>
+                    「これはあのお店に関係あるかな？」<br>
+                    と想像できるようになると、経済がもっと面白くなりますよ。
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 16: 家でやってみてほしいこと -->
+        <section class="slide">
+            <h2>おうちでやってみてほしいこと</h2>
+            <div class="content-box center-text">
+                <p>家の近くの「好きなお店」を1つ思い出してみて。</p>
+                <br>
+                <p>「雨の日はお客さん減ってるかな？」</p>
+                <p>「ニュースで野菜が高いって言ってたけど、あのお店大丈夫かな？」</p>
+                <br>
+                <p>そんな目線で街を歩いてみてくださいね。</p>
+                <div style="margin-top: 2rem; font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">
+                    本日はありがとうございました！
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="controls">
+        <button class="ctrl-btn" id="prev-btn">←</button>
+        <button class="ctrl-btn" id="next-btn">→</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalPages = document.getElementById('total');
+        const currentPage = document.getElementById('current');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        let currentIndex = 0;
+
+        // スライド枚数を自動計算して表示
+        totalPages.textContent = slides.length;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                if(index === currentIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            currentPage.textContent = currentIndex + 1;
+            
+            // ボタンの状態更新
+            prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = currentIndex === slides.length - 1 ? '0.5' : '1';
+        }
+
+        function goNext() {
+            if (currentIndex < slides.length - 1) {
+                currentIndex++;
+                updateSlide();
+            }
+        }
+
+        function goPrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlide();
+            }
+        }
+
+        nextBtn.addEventListener('click', goNext);
+        prevBtn.addEventListener('click', goPrev);
+
+        // キーボード操作
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                goNext();
+            } else if (e.key === 'ArrowLeft') {
+                goPrev();
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
